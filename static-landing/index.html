@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahabat Rumah – Solusi Setiap Masalah Rumah, Jakarta Timur</title>
+  <meta name="description" content="Sahabat Rumah – Jasa perbaikan, perawatan, dan renovasi rumah profesional di Jakarta Timur. Atap bocor, saluran air, listrik, AC, pengecatan, renovasi. Hubungi Miqdad Huwaidi: 081212560624." />
+  <meta property="og:title" content="Sahabat Rumah – Solusi Setiap Masalah Rumah" />
+  <meta property="og:description" content="Jasa perbaikan rumah profesional, cepat, transparan, dan bergaransi. Melayani Jakarta Timur dan sekitarnya." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314b8a6'/><path d='M16 6L5 15h3v11h7v-7h2v7h7V15h3z' fill='white'/></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    /* ── Tambahan style untuk section baru ─────────────────── */
+
+    /* Tentang Kami */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .about-text p {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-map {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 4/3;
+    }
+    .about-map iframe { width: 100%; height: 100%; display: block; }
+
+    /* Kenapa Sahabat Rumah */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 560px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .why-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .why-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.5rem;
+    }
+    .why-icon-wrap {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 0.75rem;
+      background: var(--brand-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dark .why-icon-wrap { background: rgba(20,184,166,0.12); }
+    .why-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+    .why-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* WhatsApp floating button */
+    .wa-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 999;
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 9999px;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wa-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 32px rgba(37,211,102,0.55);
+    }
+    .wa-float svg { width: 1.75rem; height: 1.75rem; fill: white; }
+
+    /* Navbar nav link for Tentang */
+    .nav-link-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: #25D366;
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-link-wa:hover { background: #20b558; transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/6281212560624" target="_blank" rel="noopener" class="wa-float" aria-label="Chat WhatsApp Sahabat Rumah">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════ -->
+<nav id="navbar" role="navigation" aria-label="Navigasi utama">
+  <div class="navbar-inner">
+
+    <!-- Brand Logo -->
+    <a href="#" class="navbar-brand" aria-label="Sahabat Rumah - Beranda">
+      <div class="brand-icon">
+        <i data-lucide="home" style="width:1rem;height:1rem;color:white;"></i>
+      </div>
+      <span class="brand-name">Sahabat<span>Rumah</span></span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <div class="nav-links" role="list">
+      <a href="#services"     class="nav-link" role="listitem">Layanan</a>
+      <a href="#about"        class="nav-link" role="listitem">Tentang Kami</a>
+      <a href="#how-it-works" class="nav-link" role="listitem">Cara Kerja</a>
+      <a href="#faq"          class="nav-link" role="listitem">FAQ</a>
+    </div>
+
+    <!-- Desktop Right Actions -->
+    <div class="nav-actions">
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle tema gelap/terang">
+        <span data-icon-sun style="display:none;">
+          <i data-lucide="sun" style="width:1rem;height:1rem;color:#fbbf24;"></i>
+        </span>
+        <span data-icon-moon>
+          <i data-lucide="moon" style="width:1rem;height:1rem;"></i>
+        </span>
+      </button>
+      <a href="https://wa.me/6281212560624" target="_blank" rel="noopener" class="nav-link-wa">
+        <i data-lucide="message-circle" style="width:0.875rem;height:0.875rem;"></i>
+        WhatsApp
+      </a>
+    </div>
+
+    <!-- Mobile: theme + hamburger -->
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button class="icon-btn nav-mobile-only" data-theme-toggle aria-label="Toggle tema">
+        <span data-icon-sun style="display:none;">
+          <i data-lucide="sun" style="width:1rem;height:1rem;color:#fbbf24;"></i>
+        </span>
+        <span data-icon-moon>
+          <i data-lucide="moon" style="width:1rem;height:1rem;"></i>
+        </span>
+      </button>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka menu" aria-expanded="false">
+        <span id="menu-icon-open">
+          <i data-lucide="menu" style="width:1.25rem;height:1.25rem;"></i>
+        </span>
+        <span id="menu-icon-close" style="display:none;">
+          <i data-lucide="x" style="width:1.25rem;height:1.25rem;"></i>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" role="menu">
+    <div class="mobile-nav-links">
+      <a href="#services"     class="nav-link">Layanan</a>
+      <a href="#about"        class="nav-link">Tentang Kami</a>
+      <a href="#how-it-works" class="nav-link">Cara Kerja</a>
+      <a href="#faq"          class="nav-link">FAQ</a>
+    </div>
+    <div class="mobile-divider"></div>
+    <div class="mobile-actions">
+      <a href="#services" class="btn-mobile-login">Lihat Layanan</a>
+      <a href="https://wa.me/6281212560624" target="_blank" rel="noopener"
+         class="btn-primary" style="border-radius:0.75rem;font-size:0.875rem;padding:0.625rem 1rem;background:#25D366;box-shadow:0 4px 16px rgba(37,211,102,0.35);">
+        <i data-lucide="message-circle" style="width:1rem;height:1rem;"></i>
+        Chat WhatsApp
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<section class="hero-section" aria-labelledby="hero-heading">
+  <div class="hero-mesh" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <!-- Pill badge -->
+    <span class="hero-pill">
+      <i data-lucide="sparkles" style="width:0.875rem;height:0.875rem;"></i>
+      Jasa Perbaikan &amp; Renovasi Rumah · Jakarta Timur
+    </span>
+
+    <!-- Heading -->
+    <h1 id="hero-heading" class="hero-h1">
+      Sahabat Rumah,<br />
+      <span class="text-gradient">Solusi Setiap Masalah Rumah</span>
+    </h1>
+
+    <!-- Subtext -->
+    <p class="hero-p">
+      Perbaikan, perawatan, dan renovasi rumah yang cepat, transparan, dan berkualitas.
+      Teknisi berpengalaman siap menangani semua kebutuhan hunian Anda.
+    </p>
+
+    <!-- CTA Buttons -->
+    <div class="hero-cta">
+      <a href="https://wa.me/6281212560624" target="_blank" rel="noopener" class="btn-primary" id="hero-cta-btn"
+         style="background:#25D366;box-shadow:0 8px 32px rgba(37,211,102,0.38);">
+        <i data-lucide="message-circle" style="width:1rem;height:1rem;"></i>
+        Hubungi via WhatsApp
+      </a>
+      <a href="#services" class="btn-outline">Lihat Layanan</a>
+    </div>
+  </div>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip" id="stats-strip" role="list" aria-label="Statistik layanan">
+    <div class="stat-cell" role="listitem">
+      <i data-lucide="check-circle" class="stat-icon"></i>
+      <span class="stat-val">100%</span>
+      <span class="stat-label">Kepuasan</span>
+    </div>
+    <div class="stat-cell" role="listitem">
+      <i data-lucide="clock" class="stat-icon"></i>
+      <span class="stat-val">Cepat</span>
+      <span class="stat-label">Respon</span>
+    </div>
+    <div class="stat-cell" role="listitem">
+      <i data-lucide="shield-check" class="stat-icon"></i>
+      <span class="stat-val">Garansi</span>
+      <span class="stat-label">Pekerjaan</span>
+    </div>
+    <div class="stat-cell" role="listitem">
+      <i data-lucide="badge-check" class="stat-icon"></i>
+      <span class="stat-val">Transparan</span>
+      <span class="stat-label">Biaya</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════════════════ -->
+<section id="services" class="section section-ink" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Layanan Kami</p>
+      <h2 id="services-heading" class="section-h2">Semua Kebutuhan Rumah, Satu Tempat</h2>
+      <p class="section-sub">Dikerjakan oleh tenaga berpengalaman, hasil terverifikasi, dan harga transparan tanpa biaya tersembunyi.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- Service 1 – Atap Bocor -->
+      <article class="card card-hover service-card" data-reveal data-reveal-delay="0" aria-label="Layanan Perbaikan Atap Bocor">
+        <div class="service-card-top">
+          <div class="service-icon-wrap" style="background:var(--brand-50);">
+            <i data-lucide="droplets" style="width:1.25rem;height:1.25rem;color:var(--brand-500);"></i>
+          </div>
+          <span class="badge badge-brand">Terpopuler</span>
+        </div>
+        <div>
+          <h3>Perbaikan Atap Bocor</h3>
+          <p>Perbaikan genteng, dak beton retak, dan waterproofing atap rumah Anda agar bebas kebocoran.</p>
+        </div>
+        <a href="https://wa.me/6281212560624?text=Halo%20Sahabat%20Rumah%2C%20saya%20butuh%20bantuan%20perbaikan%20atap%20bocor"
+           target="_blank" rel="noopener" class="service-cta-hint">
+          Hubungi Sekarang <i data-lucide="arrow-right" style="width:0.875rem;height:0.875rem;"></i>
+        </a>
+      </article>
+
+      <!-- Service 2 – Saluran Air -->
+      <article class="card card-hover service-card" data-reveal data-reveal-delay="0.07" aria-label="Layanan Perbaikan Saluran Air">
+        <div class="service-card-top">
+          <div class="service-icon-wrap" style="background:#f0f9ff;">
+            <i data-lucide="droplets" style="width:1.25rem;height:1.25rem;color:#0ea5e9;"></i>
+          </div>
+          <span class="badge badge-sand">Cepat &amp; Bersih</span>
+        </div>
+        <div>
+          <h3>Perbaikan Saluran Air</h3>
+          <p>Melancarkan saluran wastafel, toilet, dan pipa tersumbat. Perbaikan kebocoran pipa tanpa bongkar berlebihan.</p>
+        </div>
+        <a href="https://wa.me/6281212560624?text=Halo%20Sahabat%20Rumah%2C%20saya%20butuh%20bantuan%20perbaikan%20saluran%20air"
+           target="_blank" rel="noopener" class="service-cta-hint">
+          Hubungi Sekarang <i data-lucide="arrow-right" style="width:0.875rem;height:0.875rem;"></i>
+        </a>
+      </article>
+
+      <!-- Service 3 – Listrik -->
+      <article class="card card-hover service-card" data-reveal data-reveal-delay="0.14" aria-label="Layanan Instalasi Listrik">
+        <div class="service-card-top">
+          <div class="service-icon-wrap" style="background:#fffbeb;">
+            <i data-lucide="zap" style="width:1.25rem;height:1.25rem;color:#f59e0b;"></i>
+          </div>
+          <span class="badge badge-brand">Bergaransi</span>
+        </div>
+        <div>
+          <h3>Instalasi &amp; Perbaikan Listrik</h3>
+          <p>Penanganan korsleting, penambahan stop kontak, instalasi lampu, dan perbaikan panel listrik rumah.</p>
+        </div>
+        <a href="https://wa.me/6281212560624?text=Halo%20Sahabat%20Rumah%2C%20saya%20butuh%20bantuan%20instalasi%20listrik"
+           target="_blank" rel="noopener" class="service-cta-hint">
+          Hubungi Sekarang <i data-lucide="arrow-right" style="width:0.875rem;height:0.875rem;"></i>
+        </a>
+      </article>
+
+      <!-- Service 4 – AC -->
+      <article class="card card-hover service-card" data-reveal data-reveal-delay="0.21" aria-label="Layanan Pemasangan AC">
+        <div class="service-card-top">
+          <div class="service-icon-wrap" style="background:#ecfeff;">
+            <i data-lucide="wind" style="width:1.25rem;height:1.25rem;color:#06b6d4;"></i>
+          </div>
+          <span class="badge badge-sand">Sejuk Kembali</span>
+        </div>
+        <div>
+          <h3>Pemasangan AC</h3>
+          <p>Cuci AC, isi freon, perbaikan AC mati atau bocor, bongkar pasang unit indoor &amp; outdoor.</p>
+        </div>
+        <a href="https://wa.me/6281212560624?text=Halo%20Sahabat%20Rumah%2C%20saya%20butuh%20bantuan%20pemasangan%2Fservis%20AC"
+           target="_blank" rel="noopener" class="service-cta-hint">
+          Hubungi Sekarang <i data-lucide="arrow-right" style="width:0.875rem;height:0.875rem;"></i>
+        </a>
+      </article>
+
+      <!-- Service 5 – Renovasi -->
+      <article class="card card-hover service-card" data-reveal data-reveal-delay="0.28" aria-label="Layanan Renovasi Rumah">
+        <div class="service-card-top">
+          <div class="service-icon-wrap" style="background:#f5f3ff;">
+            <i data-lucide="hard-hat" style="width:1.25rem;height:1.25rem;color:#7c3aed;"></i>
+          </div>
+          <span class="badge badge-brand">Custom Plan</span>
+        </div>
+        <div>
+          <h3>Renovasi Rumah</h3>
+          <p>Plafon gypsum, keramik retak, partisi ruangan, wallpaper interior, dan berbagai proyek renovasi lainnya.</p>
+        </div>
+        <a href="https://wa.me/6281212560624?text=Halo%20Sahabat%20Rumah%2C%20saya%20butuh%20konsultasi%20renovasi%20rumah"
+           target="_blank" rel="noopener" class="service-cta-hint">
+          Hubungi Sekarang <i data-lucide="arrow-right" style="width:0.875rem;height:0.875rem;"></i>
+        </a>
+      </article>
+
+      <!-- Service 6 – Perawatan -->
+      <article class="card card-hover service-card" data-reveal data-reveal-delay="0.35" aria-label="Layanan Perawatan Rumah">
+        <div class="service-card-top">
+          <div class="service-icon-wrap" style="background:#fff1f2;">
+            <i data-lucide="wrench" style="width:1.25rem;height:1.25rem;color:#f43f5e;"></i>
+          </div>
+          <span class="badge badge-sand">Rutin &amp; Terjadwal</span>
+        </div>
+        <div>
+          <h3>Perawatan Rumah</h3>
+          <p>Perawatan berkala rumah Anda agar tetap dalam kondisi prima. Mulai dari pengecatan, perawatan atap, hingga general check-up hunian.</p>
+        </div>
+        <a href="https://wa.me/6281212560624?text=Halo%20Sahabat%20Rumah%2C%20saya%20ingin%20informasi%20layanan%20perawatan%20rumah"
+           target="_blank" rel="noopener" class="service-cta-hint">
+          Hubungi Sekarang <i data-lucide="arrow-right" style="width:0.875rem;height:0.875rem;"></i>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     KENAPA SAHABAT RUMAH?
+════════════════════════════════════════════════════════ -->
+<section id="why-us" class="section section-alt" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Keunggulan Kami</p>
+      <h2 id="why-heading" class="section-h2">Kenapa Harus Sahabat Rumah?</h2>
+      <p class="section-sub">Lebih dari sekadar tukang — kami adalah mitra terpercaya untuk menjaga kenyamanan dan keamanan rumah Anda.</p>
+    </div>
+
+    <div class="why-grid">
+
+      <div class="card why-card" data-reveal data-reveal-delay="0">
+        <div class="why-icon-wrap">
+          <i data-lucide="user-check" style="width:1.25rem;height:1.25rem;color:var(--brand-500);"></i>
+        </div>
+        <h3>Teknisi Terpercaya</h3>
+        <p>Dikerjakan oleh tenaga kerja berpengalaman yang mengutamakan kualitas dan tanggung jawab di setiap pekerjaan.</p>
+      </div>
+
+      <div class="card why-card" data-reveal data-reveal-delay="0.07">
+        <div class="why-icon-wrap">
+          <i data-lucide="receipt" style="width:1.25rem;height:1.25rem;color:var(--brand-500);"></i>
+        </div>
+        <h3>Harga Transparan</h3>
+        <p>Estimasi biaya yang jelas dan terbuka tanpa biaya tersembunyi, sehingga Anda merasa lebih tenang dan percaya.</p>
+      </div>
+
+      <div class="card why-card" data-reveal data-reveal-delay="0.14">
+        <div class="why-icon-wrap">
+          <i data-lucide="zap" style="width:1.25rem;height:1.25rem;color:var(--brand-500);"></i>
+        </div>
+        <h3>Respon Cepat</h3>
+        <p>Siap membantu menangani berbagai permasalahan rumah Anda dengan cepat dan tepat sasaran.</p>
+      </div>
+
+      <div class="card why-card" data-reveal data-reveal-delay="0.21">
+        <div class="why-icon-wrap">
+          <i data-lucide="layout-grid" style="width:1.25rem;height:1.25rem;color:var(--brand-500);"></i>
+        </div>
+        <h3>Solusi Lengkap</h3>
+        <p>Mulai dari kebocoran, saluran air, listrik, hingga renovasi rumah — semua kebutuhan dapat ditangani dalam satu layanan.</p>
+      </div>
+
+      <div class="card why-card" data-reveal data-reveal-delay="0.28">
+        <div class="why-icon-wrap">
+          <i data-lucide="heart-handshake" style="width:1.25rem;height:1.25rem;color:var(--brand-500);"></i>
+        </div>
+        <h3>Kepuasan Pelanggan Prioritas</h3>
+        <p>Kami berkomitmen memberikan hasil kerja yang rapi, berkualitas, dan sesuai harapan dalam setiap proyek.</p>
+      </div>
+
+      <div class="card why-card" data-reveal data-reveal-delay="0.35">
+        <div class="why-icon-wrap">
+          <i data-lucide="handshake" style="width:1.25rem;height:1.25rem;color:var(--brand-500);"></i>
+        </div>
+        <h3>Lebih dari Sekadar Tukang</h3>
+        <p>Sahabat Rumah hadir sebagai mitra terpercaya yang membantu menjaga kenyamanan dan keamanan hunian Anda jangka panjang.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════════════════ -->
+<section id="how-it-works" class="section section-ink" aria-labelledby="steps-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Alur Pemesanan</p>
+      <h2 id="steps-heading" class="section-h2">Gampang, Cukup 4 Langkah</h2>
+    </div>
+
+    <div class="steps-grid">
+
+      <div class="step-card" data-reveal data-reveal-delay="0">
+        <div class="step-num">1</div>
+        <h3>Hubungi Kami</h3>
+        <p>Chat langsung via WhatsApp atau telpon ke 081212560624. Ceritakan masalah rumah Anda.</p>
+      </div>
+
+      <div class="step-card" data-reveal data-reveal-delay="0.07">
+        <div class="step-num">2</div>
+        <h3>Diskusi &amp; Estimasi</h3>
+        <p>Kami diskusikan masalah, kirim foto, dan dapatkan estimasi biaya yang jelas sebelum pengerjaan dimulai.</p>
+      </div>
+
+      <div class="step-card" data-reveal data-reveal-delay="0.14">
+        <div class="step-num">3</div>
+        <h3>Teknisi Datang</h3>
+        <p>Teknisi berpengalaman kami akan datang sesuai jadwal yang disepakati dan langsung menangani masalah.</p>
+      </div>
+
+      <div class="step-card" data-reveal data-reveal-delay="0.21">
+        <div class="step-num">4</div>
+        <h3>Selesai &amp; Puas</h3>
+        <p>Pekerjaan selesai, Anda cek hasilnya, lakukan pembayaran, dan beri penilaian atas kepuasan Anda.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     TENTANG KAMI
+════════════════════════════════════════════════════════ -->
+<section id="about" class="section section-alt" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Tentang Kami</p>
+      <h2 id="about-heading" class="section-h2">Kenali Sahabat Rumah</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text" data-reveal data-reveal-delay="0">
+        <p>
+          <strong style="color:var(--brand-600);">Sahabat Rumah</strong> adalah penyedia jasa perbaikan,
+          perawatan, dan renovasi rumah yang hadir untuk membantu Anda mengatasi berbagai kebutuhan hunian
+          dengan mudah dan terpercaya. Mulai dari kebocoran, masalah saluran air, instalasi listrik,
+          hingga renovasi rumah, kami siap memberikan solusi yang cepat, profesional, dan berkualitas.
+        </p>
+        <p>
+          Kami mengutamakan transparansi biaya, ketepatan waktu, dan kepuasan pelanggan dalam setiap pekerjaan.
+          Dengan tenaga kerja yang berpengalaman, Sahabat Rumah berkomitmen menjadi mitra terpercaya untuk
+          menjaga kenyamanan dan keamanan rumah Anda.
+        </p>
+
+        <!-- Contact info -->
+        <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1.5rem;padding:1.25rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-xl);">
+          <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+            <i data-lucide="user-circle-2" style="width:1rem;height:1rem;color:var(--brand-500);flex-shrink:0;margin-top:0.125rem;"></i>
+            <div>
+              <p style="font-size:0.7rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Pemilik</p>
+              <p style="font-size:0.9375rem;font-weight:600;color:var(--text-heading);">Miqdad Huwaidi</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+            <i data-lucide="map-pin" style="width:1rem;height:1rem;color:var(--brand-500);flex-shrink:0;margin-top:0.125rem;"></i>
+            <div>
+              <p style="font-size:0.7rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Alamat</p>
+              <p style="font-size:0.875rem;color:var(--text-heading);line-height:1.5;">
+                Jl Masjid VI RT005/RW006 No. 34,<br>
+                Kel. Cipayung, Kec. Cipayung,<br>
+                Jakarta Timur 13840
+              </p>
+              <a href="https://maps.app.goo.gl/GaNfyRf7ZWeqrLDe6" target="_blank" rel="noopener"
+                 style="font-size:0.75rem;color:var(--brand-600);font-weight:600;display:inline-flex;align-items:center;gap:0.25rem;margin-top:0.25rem;">
+                Buka di Google Maps <i data-lucide="external-link" style="width:0.75rem;height:0.75rem;"></i>
+              </a>
+            </div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+            <i data-lucide="phone" style="width:1rem;height:1rem;color:var(--brand-500);flex-shrink:0;margin-top:0.125rem;"></i>
+            <div>
+              <p style="font-size:0.7rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">WhatsApp</p>
+              <a href="https://wa.me/6281212560624" target="_blank" rel="noopener"
+                 style="font-size:0.9375rem;font-weight:700;color:#25D366;">081212560624</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Maps Embed -->
+      <div class="about-map" data-reveal data-reveal-delay="0.1">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!4v1782285410762!6m8!1m7!1swnWPyQp32WLKnOc94Hk68g!2m2!1d-6.321763743894258!2d106.8934972266981!3f300.31699757432114!4f-2.8350303442829414!5f0.7820865974627469"
+          width="600" height="450" style="border:0;width:100%;height:100%;"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="Lokasi Sahabat Rumah – Jl Masjid VI, Cipayung, Jakarta Timur">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════════════ -->
+<section class="section section-ink" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Ulasan Pelanggan</p>
+      <h2 id="testimonials-heading" class="section-h2">Kata Mereka</h2>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <article class="card testimonial-card" data-reveal data-reveal-delay="0">
+        <div class="stars" aria-label="Rating 5 bintang">
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="testimonial-quote">Atap bocor berbulan-bulan akhirnya beres dalam setengah hari. Teknisi datang tepat waktu, rapi, dan hasilnya memuaskan banget!</p>
+        <div class="testimonial-author">
+          <div class="avatar">RW</div>
+          <div>
+            <p class="testimonial-name">Rian W.</p>
+            <p class="testimonial-loc">Cipayung, Jakarta Timur</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card testimonial-card" data-reveal data-reveal-delay="0.07">
+        <div class="stars" aria-label="Rating 5 bintang">
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="testimonial-quote">Harga transparan dari awal, tidak ada biaya tersembunyi. Pekerjaan selesai cepat dan rapi. Sangat rekomen untuk masalah pipa bocor.</p>
+        <div class="testimonial-author">
+          <div class="avatar">IP</div>
+          <div>
+            <p class="testimonial-name">Indah P.</p>
+            <p class="testimonial-loc">Makasar, Jakarta Timur</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card testimonial-card" data-reveal data-reveal-delay="0.14">
+        <div class="stars" aria-label="Rating 5 bintang">
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="testimonial-quote">Listrik di rumah sudah aman kembali. Teknisinya ramah, menjelaskan masalah dengan jelas sebelum mulai kerja. Puas dengan hasilnya!</p>
+        <div class="testimonial-author">
+          <div class="avatar">DS</div>
+          <div>
+            <p class="testimonial-name">Dian S.</p>
+            <p class="testimonial-loc">Cipayung, Jakarta Timur</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════════════════ -->
+<section id="faq" class="section section-alt" aria-labelledby="faq-heading">
+  <div class="container-sm">
+    <div class="section-header">
+      <p class="section-label">FAQ</p>
+      <h2 id="faq-heading" class="section-h2">Pertanyaan Umum</h2>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>Bagaimana cara memesan layanan Sahabat Rumah?</span>
+          <i data-lucide="chevron-down" class="faq-icon-down"></i>
+          <i data-lucide="chevron-up" class="faq-icon-up"></i>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer-inner">
+            Cukup chat atau telpon via WhatsApp ke <strong>081212560624</strong>. Ceritakan masalah rumah Anda, kirim foto bila perlu, dan kami akan segera membantu dengan estimasi biaya dan jadwal kunjungan.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>Apakah biaya yang diberikan sudah final?</span>
+          <i data-lucide="chevron-down" class="faq-icon-down"></i>
+          <i data-lucide="chevron-up" class="faq-icon-up"></i>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer-inner">
+            Kami memberikan estimasi biaya yang jelas dan transparan sejak awal. Biaya final dikonfirmasi setelah teknisi melakukan inspeksi langsung, tanpa biaya tersembunyi.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>Ada garansi pekerjaan tidak?</span>
+          <i data-lucide="chevron-down" class="faq-icon-down"></i>
+          <i data-lucide="chevron-up" class="faq-icon-up"></i>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer-inner">
+            Ya! Semua pekerjaan kami bergaransi kualitas. Jika ada masalah setelah pengerjaan selesai, kami siap bertanggung jawab dan menanganinya kembali.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>Area mana saja yang dilayani?</span>
+          <i data-lucide="chevron-down" class="faq-icon-down"></i>
+          <i data-lucide="chevron-up" class="faq-icon-up"></i>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer-inner">
+            Kami berbasis di Cipayung, Jakarta Timur, dan melayani seluruh wilayah Jakarta Timur dan sekitarnya. Hubungi kami untuk memastikan area Anda masuk dalam jangkauan layanan kami.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">
+          <span>Berapa lama waktu pengerjaan?</span>
+          <i data-lucide="chevron-down" class="faq-icon-down"></i>
+          <i data-lucide="chevron-up" class="faq-icon-up"></i>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer-inner">
+            Tergantung jenis dan skala pekerjaan. Untuk pekerjaan ringan seperti kebocoran atau saluran air mampet biasanya selesai dalam 1–3 jam. Untuk renovasi lebih besar, kami akan berikan estimasi waktu setelah diskusi dan survei.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════════════ -->
+<section id="cta-banner" class="section section-ink" aria-labelledby="cta-heading">
+  <div class="container-sm">
+    <div class="cta-banner" data-reveal>
+      <h2 id="cta-heading">Siap Perbaiki Rumah Anda?</h2>
+      <p>Hubungi Sahabat Rumah sekarang dan dapatkan estimasi biaya gratis. Cepat, transparan, dan bergaransi.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;">
+        <a href="https://wa.me/6281212560624" target="_blank" rel="noopener"
+           class="btn-white" style="background:#25D366;color:white;box-shadow:0 4px 20px rgba(37,211,102,0.4);">
+          <svg viewBox="0 0 24 24" style="width:1rem;height:1rem;fill:white;" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+          </svg>
+          Chat WhatsApp
+        </a>
+        <a href="tel:081212560624" class="btn-white">
+          <i data-lucide="phone" style="width:1rem;height:1rem;"></i>
+          081212560624
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand col -->
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <div class="footer-brand-icon">
+            <i data-lucide="home" style="width:1rem;height:1rem;color:white;"></i>
+          </div>
+          <span class="footer-brand-name">Sahabat Rumah</span>
+        </div>
+        <p class="footer-tagline">Solusi setiap masalah rumah. Profesional, transparan, dan bergaransi — melayani Jakarta Timur &amp; sekitarnya.</p>
+        <p style="font-size:0.75rem;margin-top:0.75rem;color:var(--ink-500);">Pemilik: <strong style="color:var(--ink-300);">Miqdad Huwaidi</strong></p>
+      </div>
+
+      <!-- Layanan col -->
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <div class="footer-col-links">
+          <a href="#services" class="footer-link">Perbaikan Atap Bocor</a>
+          <a href="#services" class="footer-link">Perbaikan Saluran Air</a>
+          <a href="#services" class="footer-link">Instalasi Listrik</a>
+          <a href="#services" class="footer-link">Pemasangan AC</a>
+          <a href="#services" class="footer-link">Renovasi Rumah</a>
+          <a href="#services" class="footer-link">Perawatan Rumah</a>
+        </div>
+      </div>
+
+      <!-- Navigasi col -->
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <div class="footer-col-links">
+          <a href="#" class="footer-link">Beranda</a>
+          <a href="#about" class="footer-link">Tentang Kami</a>
+          <a href="#why-us" class="footer-link">Keunggulan</a>
+          <a href="#how-it-works" class="footer-link">Cara Kerja</a>
+          <a href="#faq" class="footer-link">FAQ</a>
+        </div>
+      </div>
+
+      <!-- Kontak col -->
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <p style="font-size:0.75rem;line-height:1.6;margin-bottom:0.625rem;">
+          Jl Masjid VI RT005/RW006 No. 34,<br>
+          Kel. Cipayung, Kec. Cipayung,<br>
+          Jakarta Timur 13840
+        </p>
+        <a href="https://wa.me/6281212560624" target="_blank" rel="noopener"
+           style="font-size:0.75rem;color:#25D366;font-weight:700;display:block;margin-bottom:0.25rem;">
+          081212560624 (WhatsApp)
+        </a>
+        <a href="https://maps.app.goo.gl/GaNfyRf7ZWeqrLDe6" target="_blank" rel="noopener"
+           style="font-size:0.75rem;color:var(--brand-400);display:inline-flex;align-items:center;gap:0.25rem;">
+          Lihat di Google Maps <i data-lucide="external-link" style="width:0.7rem;height:0.7rem;"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="footer-year"></span> Sahabat Rumah. Semua Hak Dilindungi.</p>
+      <div class="footer-cities">
+        <span style="font-size:0.75rem;color:var(--ink-500);">Melayani: Jakarta Timur &amp; sekitarnya</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
